@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { SITE } from '@/lib/site';
 import { SERVICES } from '@/lib/services';
 import { LOCATIONS } from '@/lib/locations';
+import { LogoMark } from './Logo';
 
 export function Footer() {
   return (
@@ -9,7 +10,7 @@ export function Footer() {
       <div className="container-wide py-16 grid gap-12 md:grid-cols-4">
         <div className="md:col-span-1">
           <div className="flex items-center gap-3">
-            <span className="grid h-9 w-9 place-items-center rounded-md bg-rust text-bone font-display text-lg">HC</span>
+            <LogoMark className="h-10 w-10 flex-none" />
             <span>
               <span className="block font-display text-base leading-none text-bone">Hill Country</span>
               <span className="block text-[11px] uppercase tracking-[0.2em] text-bone/60">Well &amp; Pump</span>
@@ -51,6 +52,7 @@ export function Footer() {
           <h4 className="font-display text-sm uppercase tracking-[0.2em] text-bone/60">Company</h4>
           <ul className="mt-4 space-y-2 text-sm">
             <li><Link href="/about" className="text-bone/85 hover:text-rust">About</Link></li>
+            <li><Link href="/blog" className="text-bone/85 hover:text-rust">Knowledge & Articles</Link></li>
             <li><Link href="/reviews" className="text-bone/85 hover:text-rust">Reviews</Link></li>
             <li><Link href="/faq" className="text-bone/85 hover:text-rust">FAQ</Link></li>
             <li><Link href="/contact" className="text-bone/85 hover:text-rust">Contact</Link></li>

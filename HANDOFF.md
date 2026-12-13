@@ -19,11 +19,12 @@ A pay-per-lead website positioned as a Texas Hill Country water well drilling an
 
 ## Live URLs
 
-- **Site (Vercel default):** https://hillcountrywellandpump.vercel.app
+- **Site:** https://hillcountrywellandpump.com (live, SSL active)
+- **www:** https://www.hillcountrywellandpump.com (live)
 - **GitHub repo:** https://github.com/andrewTotsis/hillcountrywellandpump.com
-- **Admin/CRM:** https://hillcountrywellandpump.vercel.app/admin/login
-- **Sitemap:** https://hillcountrywellandpump.vercel.app/sitemap.xml
-- **Custom domain:** `hillcountrywellandpump.com` — added to the Vercel project but DNS not pointed yet. Owner is going to buy it from a registrar and point an A record to `76.76.21.21` (and CNAME `www` → `cname.vercel-dns.com`).
+- **Admin/CRM:** https://hillcountrywellandpump.com/admin/login
+- **Sitemap:** https://hillcountrywellandpump.com/sitemap.xml
+- **Domain:** `hillcountrywellandpump.com` purchased through Vercel (registrar = Vercel, expires May 10 2027). DNS is managed automatically — no manual A/CNAME records needed.
 
 ---
 
@@ -176,18 +177,17 @@ If the operator later partners with a real licensed driller, these claims can co
 - All legally risky claims softened
 - Footer disclosure added (defensible lead-gen positioning)
 - Vercel project linked to GitHub, auto-deploys on push to `main`
-- Custom domain `hillcountrywellandpump.com` added to Vercel project (DNS pending)
+- Custom domain `hillcountrywellandpump.com` purchased through Vercel and live with SSL
+- `NEXT_PUBLIC_SITE_URL` updated to `https://hillcountrywellandpump.com` and redeployed
 
 ---
 
 ## What's pending (operator's queue)
 
-1. **Buy the domain** at a registrar (Cloudflare Registrar or Porkbun recommended, ~$10/yr)
-2. **Point DNS:** A `@` → `76.76.21.21`, CNAME `www` → `cname.vercel-dns.com`
-3. **Submit `sitemap.xml` to Google Search Console** once DNS resolves
-4. **Optional: run Google Ads** with $50–$300 over 7 days to test the funnel
-5. **Optional: wire up a Twilio SMS-only number** if texting is desired
-6. **Once leads come in:** pitch real local drillers ("I have N leads/week in Boerne — interested?")
+1. **Submit `https://hillcountrywellandpump.com/sitemap.xml` to Google Search Console** (verify ownership via DNS TXT — Vercel manages DNS, add the record in the Vercel domain settings)
+2. **Optional: run Google Ads** with $50–$300 over 7 days to test the funnel
+3. **Optional: wire up a Twilio SMS-only number** if texting is desired
+4. **Once leads come in:** pitch real local drillers ("I have N leads/week in Boerne — interested?")
 
 ---
 

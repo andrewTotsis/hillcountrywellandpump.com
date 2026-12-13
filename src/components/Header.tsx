@@ -3,14 +3,15 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { NAV_PRIMARY } from '@/lib/site';
+import { LogoMark } from './Logo';
 
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-ink/10 bg-bone/85 backdrop-blur supports-[backdrop-filter]:bg-bone/70">
       <div className="container-wide flex h-16 items-center justify-between md:h-20">
-        <Link href="/" className="group flex items-center gap-3">
-          <span className="grid h-9 w-9 place-items-center rounded-md bg-ink text-bone font-display text-lg leading-none">HC</span>
+        <Link href="/" className="group flex items-center gap-3" aria-label="Hill Country Well & Pump — home">
+          <LogoMark className="h-10 w-10 flex-none" />
           <span className="hidden sm:block">
             <span className="block font-display text-base leading-none text-ink">Hill Country</span>
             <span className="block text-[11px] uppercase tracking-[0.2em] text-ink/60">Well &amp; Pump</span>

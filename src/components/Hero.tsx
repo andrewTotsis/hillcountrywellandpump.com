@@ -6,7 +6,7 @@ export function Hero() {
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-cover bg-center"
-        style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&w=2000&q=70)' }}
+        style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1642046058848-e8809074fb02?auto=format&fit=crop&w=2000&q=70)' }}
       />
       <div aria-hidden className="absolute inset-0 -z-10 hero-grad" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-grain opacity-50 mix-blend-overlay" />

@@ -42,6 +42,7 @@ export const NAV_PRIMARY = [
   { label: 'Service Area', href: '/service-areas' },
   { label: 'About', href: '/about' },
   { label: 'FAQ', href: '/faq' },
+  { label: 'Knowledge', href: '/blog' },
   { label: 'Reviews', href: '/reviews' },
   { label: 'Contact', href: '/contact' },
 ];

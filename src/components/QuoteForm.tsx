@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { SERVICES } from '@/lib/services';
 
 const URGENCY_LEVELS = [
@@ -12,6 +13,7 @@ const URGENCY_LEVELS = [
 ];
 
 export function QuoteForm({ defaultService, defaultLocation, defaultUrgency, compact = false }: { defaultService?: string; defaultLocation?: string; defaultUrgency?: number; compact?: boolean }) {
+  const router = useRouter();
   const [state, setState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
   const [urgency, setUrgency] = useState<number>(defaultUrgency && defaultUrgency >= 1 && defaultUrgency <= 5 ? defaultUrgency : 3);
@@ -43,33 +45,11 @@ export function QuoteForm({ defaultService, defaultLocation, defaultUrgency, com
         throw new Error(j?.error || 'Something went wrong. Please try again or email us.');
       }
       setState('success');
+      router.push(`/quote-submitted?u=${urgency}`);
     } catch (err) {
       setState('error');
       setErrorMsg(err instanceof Error ? err.message : 'Submission failed.');
     }
-  }
-
-  if (state === 'success') {
-    return (
-      <div className="rounded-xl border border-sage/40 bg-sage/10 p-6 md:p-8">
-        <div className="flex items-start gap-4">
-          <span className="grid h-10 w-10 flex-none place-items-center rounded-full bg-sage text-bone">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 5 5L20 7"/></svg>
-          </span>
-          <div>
-            <h3 className="font-display text-2xl text-ink">Got it. We’re on it.</h3>
-            <p className="mt-2 text-base text-ink/75">
-              {urgency >= 4
-                ? 'Your request is flagged as urgent. Expect a reply via text or email in under 30 minutes during business hours.'
-                : 'Expect a reply via text or email within one business hour.'}
-            </p>
-            <p className="mt-3 text-sm text-ink/60">
-              We work by text and email, not phone tag — keep an eye on your inbox and messages so we can lock in a time fast.
-            </p>
-          </div>
-        </div>
-      </div>
-    );
   }
 
   return (
@@ -137,8 +117,8 @@ export function QuoteForm({ defaultService, defaultLocation, defaultUrgency, com
         <p className="mt-3 rounded-md border border-rust/40 bg-rust/10 px-4 py-3 text-sm text-rust">{errorMsg}</p>
       )}
 
-      <button type="submit" disabled={state === 'submitting'} className="btn-primary mt-6 w-full sm:w-auto disabled:opacity-60">
-        {state === 'submitting' ? 'Sending…' : 'Request Free Estimate'}
+      <button type="submit" disabled={state === 'submitting' || state === 'success'} className="btn-primary mt-6 w-full sm:w-auto disabled:opacity-60">
+        {state === 'submitting' || state === 'success' ? 'Sending…' : 'Request Free Estimate'}
       </button>
       <p className="mt-3 text-xs text-ink/55">By submitting, you agree we may text or email you about your request. We never share your info.</p>
     </form>
